@@ -20,7 +20,7 @@ MODEL_PATH = "model/emotion_model.h5"
 METRICS_PATH = "model/metrics.json"
 emotions = ['Angry', 'Disgust', 'Fear', 'Happy', 'Sad', 'Surprise', 'Neutral']
 
-# Перевірка наявності моделі
+# Check that the model file exists
 if not os.path.exists(MODEL_PATH):
     raise FileNotFoundError(f"Model file not found at {MODEL_PATH}")
 
@@ -66,4 +66,4 @@ def home():
 
 if __name__ == "__main__":
     print("Server is running on http://localhost:5005")
-    app.run(host='0.0.0.0', port=5005, debug=True)
+    app.run(host='0.0.0.0', port=5005, debug=os.environ.get("FLASK_DEBUG") == "1")
